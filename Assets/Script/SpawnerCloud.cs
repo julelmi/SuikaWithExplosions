@@ -59,6 +59,10 @@ public class SpawnerCloud : MonoBehaviour
         }    
     }
 
+    /// <summary>
+    /// Gets the local position and sets the x value of the object while dragging while x is less than -447 and greater than -453
+    /// </summary>
+    /// <param name="ctx"></param>
     private void OnPointMoved(InputAction.CallbackContext ctx)
     {
         if (!isDragging) return;
