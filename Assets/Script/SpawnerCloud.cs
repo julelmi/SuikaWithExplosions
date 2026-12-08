@@ -1,10 +1,12 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 
 /*
  * Name: Juliana Mills
- * Date: 12/2/26
+ * Date: 12/8/26
  * Function: Handles cloud position and fruit spawning
  */
 
@@ -13,6 +15,7 @@ public class SpawnerCloud : MonoBehaviour
 {
     //Array
     public GameObject[] fruitObj; //Stores all the fruits
+    private List<GameObject> spawnedFruits = new List<GameObject>();
 
     //Position checks
     public Vector3 currXPos; //Position of where the cloud is on the x
@@ -22,6 +25,7 @@ public class SpawnerCloud : MonoBehaviour
     private bool newFruit; 
     public bool hasSpawned; //Checks if the fruit has spawned
     private int whichFruit; //Checks the enum of which fruit it is that has spawned
+    private bool canDrop = true;
 
 
     [Header("Inputs")]
@@ -100,9 +104,14 @@ public class SpawnerCloud : MonoBehaviour
     private void OnTouchCanceled(InputAction.CallbackContext ctx)
     {
         isDragging = false;
-        SpawnFruit();
-        hasSpawned = false;
-        fruitInd.LoadFruit();
+        if (canDrop == true)
+        {
+            SpawnFruit();
+            hasSpawned = false;
+            fruitInd.LoadFruit();
+            canDrop = false;
+            StartCoroutine(SpawnTimer());
+        }
     }
 
     private void OnEnable()
@@ -139,6 +148,13 @@ public class SpawnerCloud : MonoBehaviour
             hasSpawned = true;
             fruitInd.DestroyLoadedFruit();
         }
+    }
+
+    IEnumerator SpawnTimer()
+    {
+        yield return new WaitForSeconds(.75f);
+        canDrop = true;
+
     }
 
 }

@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 7863122222226009346}
   m_Layer: 0
   m_Name: Watermelon
-  m_TagString: Untagged
+  m_TagString: 10
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -137,6 +137,7 @@ MonoBehaviour:
   fruitInfo: {fileID: 11400000, guid: 7e273757c3b48654f89a75c2757f522a, type: 2}
   spriteRenderer: {fileID: 5010408643196945030}
   Collider: {fileID: 0}
+  cloud: {fileID: 0}
 --- !u!58 &7863122222226009346
 CircleCollider2D:
   m_ObjectHideFlags: 0

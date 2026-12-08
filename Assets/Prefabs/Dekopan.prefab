@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4774398579654091493}
   m_Layer: 0
   m_Name: Dekopan
-  m_TagString: Untagged
+  m_TagString: 3
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -137,6 +137,7 @@ MonoBehaviour:
   fruitInfo: {fileID: 11400000, guid: 7510965da3a465843af59ec99e4af241, type: 2}
   spriteRenderer: {fileID: 7974028347666236285}
   Collider: {fileID: 0}
+  cloud: {fileID: 0}
 --- !u!58 &4774398579654091493
 CircleCollider2D:
   m_ObjectHideFlags: 0

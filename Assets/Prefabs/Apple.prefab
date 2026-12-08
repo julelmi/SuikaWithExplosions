@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6270086963031762293}
   m_Layer: 0
   m_Name: Apple
-  m_TagString: Untagged
+  m_TagString: 5
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -137,6 +137,7 @@ MonoBehaviour:
   fruitInfo: {fileID: 11400000, guid: f2aef941475ba44489a2cad9362dac80, type: 2}
   spriteRenderer: {fileID: 4491567009261364972}
   Collider: {fileID: 0}
+  cloud: {fileID: 0}
 --- !u!58 &6270086963031762293
 CircleCollider2D:
   m_ObjectHideFlags: 0

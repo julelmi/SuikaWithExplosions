@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 2727831443880644141}
   m_Layer: 0
   m_Name: Pear
-  m_TagString: Untagged
+  m_TagString: 6
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -137,6 +137,7 @@ MonoBehaviour:
   fruitInfo: {fileID: 11400000, guid: 05aa8c632be67e44abbd9a31eccca1c5, type: 2}
   spriteRenderer: {fileID: 1422627569241578946}
   Collider: {fileID: 0}
+  cloud: {fileID: 0}
 --- !u!58 &2727831443880644141
 CircleCollider2D:
   m_ObjectHideFlags: 0

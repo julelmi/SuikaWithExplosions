@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 9082460717412221587}
   m_Layer: 0
   m_Name: Melon
-  m_TagString: Untagged
+  m_TagString: 9
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -137,6 +137,7 @@ MonoBehaviour:
   fruitInfo: {fileID: 11400000, guid: a376d0db9e07ea949924b93d6994bd87, type: 2}
   spriteRenderer: {fileID: 7543014227745875099}
   Collider: {fileID: 0}
+  cloud: {fileID: 0}
 --- !u!58 &9082460717412221587
 CircleCollider2D:
   m_ObjectHideFlags: 0

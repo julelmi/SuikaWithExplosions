@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 7157032650364705803}
   m_Layer: 0
   m_Name: Pineapple
-  m_TagString: Untagged
+  m_TagString: 8
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -137,6 +137,7 @@ MonoBehaviour:
   fruitInfo: {fileID: 11400000, guid: 56827c2e4dc660845b1440e3e9a45375, type: 2}
   spriteRenderer: {fileID: 3962883195081655310}
   Collider: {fileID: 0}
+  cloud: {fileID: 0}
 --- !u!58 &7157032650364705803
 CircleCollider2D:
   m_ObjectHideFlags: 0

@@ -1,10 +1,10 @@
-using Unity.VisualScripting;
+
 using UnityEngine;
 
 
 /*
  * Name: Juliana Mills
- * Date: 12/2/26
+ * Date: 12/8/26
  * Function: Handles base behavior for the fruit
  */
 
@@ -15,7 +15,6 @@ public class BaseFruit : MonoBehaviour
     [SerializeField] private FruitInfo fruitInfo;
 
     //Fruit events
-    private bool inCloud = true;
     private float explosionTimer;
 
 
@@ -53,6 +52,14 @@ public class BaseFruit : MonoBehaviour
     private void Update()
     {
         
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if(collision.gameObject.tag == gameObject.tag)
+        {
+            Destroy(gameObject);
+        }
     }
 
 }

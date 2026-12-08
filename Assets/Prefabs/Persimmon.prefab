@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3685237896054472937}
   m_Layer: 0
   m_Name: Persimmon
-  m_TagString: Untagged
+  m_TagString: 4
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -137,6 +137,7 @@ MonoBehaviour:
   fruitInfo: {fileID: 11400000, guid: 31d7f92f70c0ace4484cbee3438f9ef3, type: 2}
   spriteRenderer: {fileID: 3139110619213985640}
   Collider: {fileID: 0}
+  cloud: {fileID: 0}
 --- !u!58 &3685237896054472937
 CircleCollider2D:
   m_ObjectHideFlags: 0

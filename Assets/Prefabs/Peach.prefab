@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6745270737375182732}
   m_Layer: 0
   m_Name: Peach
-  m_TagString: Untagged
+  m_TagString: 7
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -137,6 +137,7 @@ MonoBehaviour:
   fruitInfo: {fileID: 11400000, guid: fa8d21f691948514cb639d29c5f54747, type: 2}
   spriteRenderer: {fileID: 50338446545215736}
   Collider: {fileID: 0}
+  cloud: {fileID: 0}
 --- !u!58 &6745270737375182732
 CircleCollider2D:
   m_ObjectHideFlags: 0

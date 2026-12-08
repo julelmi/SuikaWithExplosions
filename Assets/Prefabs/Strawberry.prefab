@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 7304064316670701149}
   m_Layer: 0
   m_Name: Strawberry
-  m_TagString: Untagged
+  m_TagString: 1
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -137,6 +137,7 @@ MonoBehaviour:
   fruitInfo: {fileID: 11400000, guid: 3b361fc36b2105b419d9b7125da57f24, type: 2}
   spriteRenderer: {fileID: 1401034254386835517}
   Collider: {fileID: 0}
+  cloud: {fileID: 0}
 --- !u!58 &7304064316670701149
 CircleCollider2D:
   m_ObjectHideFlags: 0
