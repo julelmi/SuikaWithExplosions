@@ -151,8 +151,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.00024875998, y: 0.0000095367}
-  m_SizeDelta: {x: 12.059, y: 8.36}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &797221643
 GameObject:
@@ -765,12 +765,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f4ec4139c1c2e543967f2f15504b59c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnerCloud
-  fruitObj:
-  - {fileID: 7172591432075152916, guid: 35b438e969a31624cbbba0ef7117b61e, type: 3}
-  - {fileID: 2633327273444762780, guid: 6ad2184c78f3e604c88c454d48a3389b, type: 3}
-  - {fileID: 4792951046009038763, guid: 8ea555e9d7ee0014c98834a2acceffa4, type: 3}
-  - {fileID: 5554466526015938813, guid: 95979151e7e38f547ac1b6de0a002be9, type: 3}
-  - {fileID: 8271089356751203124, guid: 45cdb7f08880ace49baf953576b4cbb4, type: 3}
   clickAction: {fileID: -3309402618243230117, guid: 3d5f1d6251b5f8d4b8debf089a889141, type: 3}
   pointerPosAction: {fileID: 4096045726830593160, guid: 3d5f1d6251b5f8d4b8debf089a889141, type: 3}
   panelTransform: {fileID: 1055596267}

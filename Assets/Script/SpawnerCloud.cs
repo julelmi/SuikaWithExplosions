@@ -11,11 +11,8 @@ using UnityEngine.InputSystem;
 public class SpawnerCloud : MonoBehaviour
 
 {
-    //Array
-    public Transform[] fruitObj; //Stores all the fruits
-
     //Position checks
-    private Vector2 currXPos; //Position of where the cloud is on the x
+    private Vector2 currPos; //Position of where the cloud is
     private Vector2 spawnPos; //Position of where the cloud wll spawn fruit from
 
     //Fruit spawn checks
