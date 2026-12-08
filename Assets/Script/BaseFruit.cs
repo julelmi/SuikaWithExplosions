@@ -17,7 +17,6 @@ public class BaseFruit : MonoBehaviour
     //Fruit events
     private bool inCloud = true;
     private float explosionTimer;
-    private Vector3 fruitPos;
 
 
     //Sprites and colliders
@@ -53,10 +52,7 @@ public class BaseFruit : MonoBehaviour
 
     private void Update()
     {
-        if (inCloud == true)
-        {
-            
-        }
+        
     }
 
 }

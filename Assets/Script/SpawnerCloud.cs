@@ -85,7 +85,7 @@ public class SpawnerCloud : MonoBehaviour
 
         
 
-        if (xPos < -452 && xPos > -448) //Stops the cloud from going over the outside of the bin. 
+        if (xPos < -448 && xPos > -452) //Stops the cloud from going over the outside of the bin. 
         {
             panelTransform.anchoredPosition = new Vector2(xPos, yPos);
         }
