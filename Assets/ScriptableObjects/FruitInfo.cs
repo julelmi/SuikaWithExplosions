@@ -1,6 +1,12 @@
 using System.Drawing;
 using UnityEngine;
 
+/*
+ * Name: Juliana Mills
+ * Date: 12/2/26
+ * Function: Stores base infomation for the fruit, the sprite, should it explode, and the collider.
+ */
+
 [CreateAssetMenu(fileName = "FruitInfo", menuName = "Scriptable Objects/FruitInfo")]
 public class FruitInfo : ScriptableObject
 {

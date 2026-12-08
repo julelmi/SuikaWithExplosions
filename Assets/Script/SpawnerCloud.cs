@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 /*
  * Name: Juliana Mills
- * Date: 11/17/26
+ * Date: 12/2/26
  * Function: Handles cloud position and fruit spawning
  */
 
@@ -12,15 +12,15 @@ public class SpawnerCloud : MonoBehaviour
 
 {
     //Array
-    public Transform[] fruitObj; //Stores all the fruits
+    public GameObject[] fruitObj; //Stores all the fruits
 
     //Position checks
-    private Vector2 currXPos; //Position of where the cloud is on the x
+    public Vector3 currXPos; //Position of where the cloud is on the x
     private Vector2 spawnPos; //Position of where the cloud wll spawn fruit from
 
     //Fruit spawn checks
     private bool newFruit; 
-    private bool hasSpawned; //Checks if the fruit has spawned
+    public bool hasSpawned; //Checks if the fruit has spawned
     private int whichFruit; //Checks the enum of which fruit it is that has spawned
 
 
@@ -32,12 +32,16 @@ public class SpawnerCloud : MonoBehaviour
     [SerializeField] private RectTransform panelTransform;
     [SerializeField] private RectTransform canvasTransform;
     [SerializeField] private RectTransform objTransform;
+    [SerializeField] private GameObject worldObj;
+    [SerializeField] private Vector2 canvasPos;
+    [SerializeField] private FruitIndicator fruitInd;
 
     [Header("Camera")]
     [SerializeField] private Camera camera;
 
     private Vector2 offset;
     private bool isDragging;
+    private int fruitNum;
 
     private bool IsPointerOverObject(Vector2 pointerPos)
     {
@@ -59,7 +63,9 @@ public class SpawnerCloud : MonoBehaviour
             RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasTransform, pointerPos, camera, out var localPos);
 
             offset = panelTransform.anchoredPosition - localPos;
-        }    
+        }
+
+        
     }
 
     /// <summary>
@@ -68,7 +74,7 @@ public class SpawnerCloud : MonoBehaviour
     /// <param name="ctx"></param>
     private void OnPointMoved(InputAction.CallbackContext ctx)
     {
-        if (!isDragging) return;
+        if (!isDragging) return; //Returns one the player stops dragging
 
         var pointerPos = ctx.ReadValue<Vector2>();
 
@@ -77,10 +83,12 @@ public class SpawnerCloud : MonoBehaviour
         float yPos = (panelTransform.anchoredPosition).y;
         float xPos = (localPos + offset).x;
 
-        if (xPos < -447 && xPos > -453)
+        if (xPos < -310 && xPos > 355) //Stops the cloud from going over the outside of the bin. 
         {
             panelTransform.anchoredPosition = new Vector2(xPos, yPos);
         }
+
+
     }
 
     /// <summary>
@@ -90,6 +98,9 @@ public class SpawnerCloud : MonoBehaviour
     private void OnTouchCanceled(InputAction.CallbackContext ctx)
     {
         isDragging = false;
+        SpawnFruit();
+        hasSpawned = false;
+        fruitInd.LoadFruit();
     }
 
     private void OnEnable()
@@ -107,4 +118,25 @@ public class SpawnerCloud : MonoBehaviour
 
         isDragging = false;
     }
+
+    private void Update()
+    {
+        
+    }
+
+    /// <summary>
+    /// Spawns a random fruit from the cloud from the array if a fruit is not in the cloud
+    /// </summary>
+    private void SpawnFruit()
+    {
+        fruitNum = fruitInd.fruitNum;
+
+        if (hasSpawned == false)
+        {
+            Instantiate(fruitObj[fruitNum], transform.position, fruitObj[0].transform.rotation); //Spawns a random fruit if one has not spawned yet
+            hasSpawned = true;
+            fruitInd.DestroyLoadedFruit();
+        }
+    }
+
 }
