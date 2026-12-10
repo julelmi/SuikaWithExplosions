@@ -138,6 +138,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 50338446545215736}
   Collider: {fileID: 0}
   cloud: {fileID: 0}
+  gameManager: {fileID: 57531962126242037, guid: 0113728711973a0439056ba8d820aa38, type: 3}
 --- !u!58 &6745270737375182732
 CircleCollider2D:
   m_ObjectHideFlags: 0

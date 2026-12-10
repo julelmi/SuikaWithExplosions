@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 
 /*
  * Name: Juliana Mills
- * Date: 12/8/26
+ * Date: 12/9/26
  * Function: Handles cloud position and fruit spawning
  */
 
@@ -19,13 +19,13 @@ public class SpawnerCloud : MonoBehaviour
 
     //Position checks
     public Vector3 currXPos; //Position of where the cloud is on the x
-    private Vector2 spawnPos; //Position of where the cloud wll spawn fruit from
 
     //Fruit spawn checks
-    private bool newFruit; 
     public bool hasSpawned; //Checks if the fruit has spawned
-    private int whichFruit; //Checks the enum of which fruit it is that has spawned
     private bool canDrop = true;
+
+    //Present fruit checks
+    
 
 
     [Header("Inputs")]
@@ -89,7 +89,7 @@ public class SpawnerCloud : MonoBehaviour
 
         
 
-        if (xPos < -448 && xPos > -452) //Stops the cloud from going over the outside of the bin. 
+        if (xPos < 220 && xPos > -450) //Stops the cloud from going over the outside of the bin. 
         {
             panelTransform.anchoredPosition = new Vector2(xPos, yPos);
         }
