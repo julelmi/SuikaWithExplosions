@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 
 /*
  * Name: Juliana Mills
- * Date: 12/9/26
+ * Date: 12/10/26
  * Function: Handles cloud position and fruit spawning
  */
 
@@ -103,13 +103,13 @@ public class SpawnerCloud : MonoBehaviour
     /// <param name="ctx"></param>
     private void OnTouchCanceled(InputAction.CallbackContext ctx)
     {
-        isDragging = false;
-        if (canDrop == true)
+        if (canDrop == true && isDragging == true)
         {
             SpawnFruit();
             hasSpawned = false;
             fruitInd.LoadFruit();
             canDrop = false;
+            isDragging = false;
             StartCoroutine(SpawnTimer());
         }
     }
