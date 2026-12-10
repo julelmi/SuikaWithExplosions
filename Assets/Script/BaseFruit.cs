@@ -75,6 +75,7 @@ public class BaseFruit : MonoBehaviour
                 gameManager.whichFruit = int.Parse(gameObject.tag); //Gets the string from the tag and turns it into an int
                 gameManager.newFruit = gameManager.newFruit + 1;
                 gameManager.CombineFruit();
+                gameManager.AddScore();
                 Destroy(gameObject);
             }
             else

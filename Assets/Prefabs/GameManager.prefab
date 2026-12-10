@@ -44,7 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a30fea986bcfbb4cbbec320822b01a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  newFruit: 1
   fruitObj:
   - {fileID: 6125280068935725960, guid: 35b438e969a31624cbbba0ef7117b61e, type: 3}
   - {fileID: 9010908708014236186, guid: 6ad2184c78f3e604c88c454d48a3389b, type: 3}
@@ -57,5 +56,10 @@ MonoBehaviour:
   - {fileID: 1319509704668144399, guid: 9c36a8082e440c043b0c776782f2e679, type: 3}
   - {fileID: 6058520794095944221, guid: d7a3bf2d8459ae24e9b02a060f0cd26f, type: 3}
   - {fileID: 4111225542131766129, guid: 506e6395b26540c44a3fd9a3bef3f403, type: 3}
+  newFruit: 0
   whichFruit: 0
-  combinePos: {x: 512.90985, y: 283.2928, z: 0}
+  combinePos: {x: 508.81674, y: 284.42926, z: 98.03646}
+  gameOverPanel: {fileID: 0}
+  pauseText: {fileID: 0}
+  scoreText: {fileID: 5085672692970441806, guid: 321d2a7c0578dc04fa2ec14da4f913f3, type: 3}
+  highScoreText: {fileID: 3451056477816505085, guid: f090655e636ca0a4eb088d9c068f1a8b, type: 3}
