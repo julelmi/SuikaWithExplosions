@@ -1,10 +1,12 @@
 
+using System.Collections;
+using Unity.Mathematics;
 using UnityEngine;
 
 
 /*
  * Name: Juliana Mills
- * Date: 12/9/26
+ * Date: 12/14/26
  * Function: Handles base behavior for the fruit
  */
 
@@ -15,21 +17,34 @@ public class BaseFruit : MonoBehaviour
     [SerializeField] private FruitInfo fruitInfo;
 
     //Fruit events
-    private float explosionTimer;
-    public bool isRegistered = false;
+
+    private float explosionTime = 10f;
+    private int explosionsOn = 0;
+    public bool isRegistered = false; //extra preventative mesure to make sure combine fruit doesn't run twice 
+    private bool heightCheck = false; //Checks the current height of the fruit to make sure it isn't too high
+    private float explosionForce = 10f;
+    private Vector3 explodeDirection = new Vector3(1,1,0);
 
     //Sprites and colliders
     [SerializeField] protected SpriteRenderer spriteRenderer;
     [SerializeField] protected CircleCollider2D Collider;
+    [SerializeField] private Rigidbody2D rb;
 
-    //Cloud Ref
-    [SerializeField] private SpawnerCloud cloud;
-    [SerializeField] private GameManager gameManager;
 
+    /// <summary>
+    /// Prevents the fruit from triggering a game over when it falls
+    /// </summary>
     private void Start()
     {
-        
+        explosionsOn = PlayerPrefs.GetInt("Explosions", 1);
+        StartCoroutine(FallDelay());
+
+        if (explosionsOn == 1 && fruitInfo.shouldExplode == true)
+        {
+            StartCoroutine(ExplodeTimer());
+        }
     }
+
 
     /// <summary>
     /// Sets the fruiit mesh when it spanws. 
@@ -54,9 +69,16 @@ public class BaseFruit : MonoBehaviour
         }
     }
 
+
+    /// <summary>
+    /// Checks that the fruit is not heigher than it is supposed to be
+    /// </summary>
     private void Update()
     {
-        
+        if (transform.position.y >= OverlapCheck.instance.maxHeight.y && heightCheck == true) //If the fruit is higher than the overlap box, trigger a game over.
+        {
+            GameManager.instance.GameOver();
+        }
     }
 
     /// <summary>
@@ -69,24 +91,65 @@ public class BaseFruit : MonoBehaviour
         {
             isRegistered = true;
 
-            if (isRegistered) //Checks that the fruit is not a watermelon
+            if (collision.gameObject.tag != "10") //Checks that the fruit is not a watermelon
             {
-                gameManager.combinePos = transform.position; //Gets the position of the fruits as they combine
-                gameManager.whichFruit = int.Parse(gameObject.tag); //Gets the string from the tag and turns it into an int
-                gameManager.newFruit = gameManager.newFruit + 1;
-                gameManager.CombineFruit();
-                gameManager.AddScore();
+                GameManager.instance.combinePos = transform.position; //Gets the position of the fruits as they combine
+                GameManager.instance.whichFruit = int.Parse(gameObject.tag); //Gets the string from the tag and turns it into an int
+                GameManager.instance.newFruit = GameManager.instance.newFruit + 1;
+                GameManager.instance.CombineFruit();
                 Destroy(gameObject);
             }
-            else
+            else if (collision.gameObject.tag == "10")
             {
                 Destroy(gameObject); //If the fruit is a watermelon, it will destroy without spawning a new fruit. This is not likely to be achievable. 
             }
         }
-        else if (collision.gameObject.tag == gameObject.tag)
+        else if (collision.gameObject.tag == gameObject.tag) //Backup just in case the register somehow doesn't work
         {
             Destroy(gameObject);
         }
     }
 
+    /// <summary>
+    /// Adds force, which will push other fruits
+    /// </summary>
+    private void Explode()
+    {
+        heightCheck = false; //Prevents the bombs themselves from being able to trigger a game over
+        rb.AddForce(explodeDirection * explosionForce, ForceMode2D.Impulse);
+    }
+
+    /// <summary>
+    /// Adds a delay for when the fruit can start checking if it is too high
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator FallDelay()
+    {
+        yield return new WaitForSeconds(2f);
+        heightCheck = true;
+    }
+
+    /// <summary>
+    /// Sets the sprite to a bomb and triggers the countdown timer
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator ExplodeTimer()
+    {
+        yield return new WaitForSeconds(explosionTime);
+        spriteRenderer.sprite = fruitInfo.bombSprite;
+        StartCoroutine(StartExploding());
+    }
+
+    /// <summary>
+    /// Triggers explosion, hides the sprite, then destroys the object
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator StartExploding()
+    {
+        yield return new WaitForSeconds(5f);
+        Explode();
+        spriteRenderer.sprite = null;
+        yield return new WaitForSeconds(5f);
+        Destroy(gameObject);
+    }
 }

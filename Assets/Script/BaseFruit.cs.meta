@@ -1,2 +1,16 @@
 fileFormatVersion: 2
 guid: d6e87fea0794bfb46a7af442fbc94287
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - fruitInfo: {instanceID: 0}
+  - spriteRenderer: {instanceID: 0}
+  - Collider: {instanceID: 0}
+  - cloud: {instanceID: 0}
+  - gameManager: {fileID: 57531962126242037, guid: 0113728711973a0439056ba8d820aa38, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

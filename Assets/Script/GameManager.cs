@@ -1,10 +1,11 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 /*
  * Name: Juliana Mills 
- * Date: 12/10/26
+ * Date: 12/14/26
  * Function: Handles the combination of fruits and adds score
  */
 
@@ -26,6 +27,30 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TMP_Text scoreText;
     [SerializeField] private TMP_Text highScoreText;
 
+    [Header("MenuScreens")]
+    [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private GameObject pausePanel;
+
+
+    public static GameManager instance {  get; private set; } //singleton instance
+
+    private void Awake()
+    {
+        if (instance != null && instance != this) //If there is another instance already, deletes this instance
+        {
+            Destroy(this);
+        }
+        else
+        {
+            instance = this;
+        }
+    }
+
+    private void Start()
+    {
+        LoadHighScore();
+    }
+
     /// <summary>
     /// If 2 fruits with the same tag touch, making newFruit = 2, instantiates the next fruit in the array and adds score based on tag number
     /// </summary>
@@ -45,8 +70,6 @@ public class GameManager : MonoBehaviour
     public void AddScore ()
     {
         score += whichFruit + whichFruit + 2;
-
-        print("score add" + score);
 
         if (score >= highScore) //Checks if score is high score
         {
@@ -74,5 +97,67 @@ public class GameManager : MonoBehaviour
     private void SaveHighScore(int newScore)
     {
         PlayerPrefs.SetInt("highscore", newScore);
+    }
+
+    /// <summary>
+    /// Makes the game over panel visible
+    /// </summary>
+    public void GameOver()
+    {
+        gameOverPanel.SetActive(true);
+        SpawnerCloud.instance.isPaused = true;
+    }
+
+    /// <summary>
+    /// Makes the pause panel visible
+    /// </summary>
+    public void ShowPauseMenu()
+    {
+        pausePanel.SetActive(true);
+        SpawnerCloud.instance.isPaused = true;
+    }
+
+    /// <summary>
+    /// Hides the pause menu
+    /// </summary>
+    public void HidePauseMenu()
+    {
+        pausePanel.SetActive(false);
+        StartCoroutine(UnpauseDelay());
+    }
+
+    /// <summary>
+    /// Quits the game
+    /// </summary>
+    public void QuitButton()
+    {
+        Application.Quit(); //Only works in builds, does not work in play mode
+    }
+
+    /// <summary>
+    /// Resets the level when called
+    /// </summary>
+    public void RetryButton()
+    {
+        int currBuildIndex = SceneManager.GetActiveScene().buildIndex;
+        SceneManager.LoadScene("SuikaLevel");
+    }
+
+    /// <summary>
+    /// Opens the main menu level
+    /// </summary>
+    public void MainMenuButton()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
+
+    /// <summary>
+    /// Adds a delay so the player doesn't spawn a fruit upon unpausing
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator UnpauseDelay()
+    {
+        yield return new WaitForSeconds(.5f);
+        SpawnerCloud.instance.isPaused = false;
     }
 }

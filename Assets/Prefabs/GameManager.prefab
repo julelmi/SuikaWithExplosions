@@ -57,9 +57,7 @@ MonoBehaviour:
   - {fileID: 6058520794095944221, guid: d7a3bf2d8459ae24e9b02a060f0cd26f, type: 3}
   - {fileID: 4111225542131766129, guid: 506e6395b26540c44a3fd9a3bef3f403, type: 3}
   newFruit: 0
-  whichFruit: 0
-  combinePos: {x: 508.81674, y: 284.42926, z: 98.03646}
-  gameOverPanel: {fileID: 0}
-  pauseText: {fileID: 0}
-  scoreText: {fileID: 5085672692970441806, guid: 321d2a7c0578dc04fa2ec14da4f913f3, type: 3}
-  highScoreText: {fileID: 3451056477816505085, guid: f090655e636ca0a4eb088d9c068f1a8b, type: 3}
+  whichFruit: 3
+  combinePos: {x: 507.33752, y: 283.6173, z: 98.03646}
+  scoreText: {fileID: 2948843855136586458, guid: e9b4a92dbe6a46d488d2260e3993d41e, type: 3}
+  highScoreText: {fileID: 4931579261607106055, guid: 7c45c851f63803f429d0adbed6287ba9, type: 3}

@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Cherry
   m_EditorClassIdentifier: Assembly-CSharp::FruitInfo
   fruitSprite: {fileID: -1435901459259225544, guid: b5af3574f3cbd99419a945ce791491a2, type: 3}
+  bombSprite: {fileID: -1483665779731714255, guid: 53f65d9e44839024294280874142554a, type: 3}
   shouldExplode: 1
   fruitCollider: {fileID: 0}

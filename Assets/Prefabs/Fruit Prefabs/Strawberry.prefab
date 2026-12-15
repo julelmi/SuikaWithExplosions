@@ -135,10 +135,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseFruit
   fruitInfo: {fileID: 11400000, guid: 3b361fc36b2105b419d9b7125da57f24, type: 2}
+  isRegistered: 0
   spriteRenderer: {fileID: 1401034254386835517}
   Collider: {fileID: 0}
+  rb: {fileID: 4988933409699364287}
   cloud: {fileID: 0}
-  gameManager: {fileID: 57531962126242037, guid: 0113728711973a0439056ba8d820aa38, type: 3}
 --- !u!58 &7304064316670701149
 CircleCollider2D:
   m_ObjectHideFlags: 0

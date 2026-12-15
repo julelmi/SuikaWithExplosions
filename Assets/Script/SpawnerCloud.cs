@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 
 /*
  * Name: Juliana Mills
- * Date: 12/10/26
+ * Date: 12/14/26
  * Function: Handles cloud position and fruit spawning
  */
 
@@ -43,9 +43,25 @@ public class SpawnerCloud : MonoBehaviour
     [Header("Camera")]
     [SerializeField] private Camera camera;
 
+
     private Vector2 offset;
     private bool isDragging;
     private int fruitNum;
+    public bool isPaused = false;
+
+    public static SpawnerCloud instance { get; private set; } //singleton instance
+
+    private void Awake()
+    {
+        if (instance != null && instance != this) //If there is another instance already, deletes this instance
+        {
+            Destroy(this);
+        }
+        else
+        {
+            instance = this;
+        }
+    }
 
     private bool IsPointerOverObject(Vector2 pointerPos)
     {
@@ -60,7 +76,7 @@ public class SpawnerCloud : MonoBehaviour
     {
         var pointerPos = pointerPosAction.action.ReadValue<Vector2>();
 
-        if (IsPointerOverObject(pointerPos))
+        if (IsPointerOverObject(pointerPos) && isPaused == false)
         {
             isDragging = true;
 
@@ -78,7 +94,7 @@ public class SpawnerCloud : MonoBehaviour
     /// <param name="ctx"></param>
     private void OnPointMoved(InputAction.CallbackContext ctx)
     {
-        if (!isDragging) return; //Returns one the player stops dragging
+        if (!isDragging && isPaused == false) return; //Returns one the player stops dragging
 
         var pointerPos = ctx.ReadValue<Vector2>();
 
@@ -89,7 +105,7 @@ public class SpawnerCloud : MonoBehaviour
 
         
 
-        if (xPos < 220 && xPos > -450) //Stops the cloud from going over the outside of the bin. 
+        if (xPos < 220 && xPos > -450 && isPaused == false) //Stops the cloud from going over the outside of the bin. 
         {
             panelTransform.anchoredPosition = new Vector2(xPos, yPos);
         }
@@ -103,7 +119,7 @@ public class SpawnerCloud : MonoBehaviour
     /// <param name="ctx"></param>
     private void OnTouchCanceled(InputAction.CallbackContext ctx)
     {
-        if (canDrop == true && isDragging == true)
+        if (canDrop == true && isDragging == true && isPaused == false)
         {
             SpawnFruit();
             hasSpawned = false;
@@ -154,7 +170,5 @@ public class SpawnerCloud : MonoBehaviour
     {
         yield return new WaitForSeconds(.75f);
         canDrop = true;
-
     }
-
 }

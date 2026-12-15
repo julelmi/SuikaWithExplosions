@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Strawberry
   m_EditorClassIdentifier: Assembly-CSharp::FruitInfo
   fruitSprite: {fileID: 1775669009216684005, guid: e1db78ea6990d17488a5adc3aac5130e, type: 3}
-  fruitSize: {x: 0.06, y: 0.06, z: 0.06}
+  bombSprite: {fileID: -1483665779731714255, guid: 53f65d9e44839024294280874142554a, type: 3}
   shouldExplode: 1
-  Collider: {fileID: 0}
+  fruitCollider: {fileID: 0}
