@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: d25ee8938aa3b5a49a953771c63932f6
+guid: c85ed8f9907a2dc4f9528c4db9729cbe
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3428672953092550586
-    second: Tutorial3_0
+      213: 4127193398807295954
+    second: Tutorial5_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Tutorial3_0
+      name: Tutorial5_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 138
-        height: 131
+        width: 213
+        height: 177
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 640dde37d18ea60d0800000000000000
-      internalID: -3428672953092550586
+      spriteID: 2d7fe37878cb64930800000000000000
+      internalID: 4127193398807295954
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Tutorial3_0: -3428672953092550586
+      Tutorial5_0: 4127193398807295954
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
