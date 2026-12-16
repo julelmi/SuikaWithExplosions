@@ -48,7 +48,8 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        LoadHighScore();
+        highScore = LoadHighScore();
+        highScoreText.text = highScore.ToString();
     }
 
     /// <summary>
@@ -75,6 +76,7 @@ public class GameManager : MonoBehaviour
         {
             highScore = score;
             SaveHighScore(highScore); //Saves high score to player prefs
+            highScoreText.text = highScore.ToString();
         }
         //Updates the UI for score, regardless of if score is high score
         scoreText.text = score.ToString();

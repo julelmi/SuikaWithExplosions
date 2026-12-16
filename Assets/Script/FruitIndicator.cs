@@ -22,6 +22,7 @@ public class FruitIndicator : MonoBehaviour
     public bool hasLoaded;
     private int nextFruit;
 
+
     private void Start()
     {
         fruitNum = Random.Range(0, 5);
