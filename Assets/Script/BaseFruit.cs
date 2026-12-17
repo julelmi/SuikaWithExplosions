@@ -6,7 +6,7 @@ using UnityEngine;
 
 /*
  * Name: Juliana Mills
- * Date: 12/14/26
+ * Date: 12/16/26
  * Function: Handles base behavior for the fruit
  */
 
@@ -22,8 +22,9 @@ public class BaseFruit : MonoBehaviour
     private int explosionsOn = 0;
     public bool isRegistered = false; //extra preventative mesure to make sure combine fruit doesn't run twice 
     private bool heightCheck = false; //Checks the current height of the fruit to make sure it isn't too high
-    private float explosionForce = 10f;
+    private float explosionForce = 20f;
     private Vector3 explodeDirection = new Vector3(1,1,0);
+    private bool isExploding = false;
 
     //Sprites and colliders
     [SerializeField] protected SpriteRenderer spriteRenderer;
@@ -97,6 +98,12 @@ public class BaseFruit : MonoBehaviour
                 GameManager.instance.whichFruit = int.Parse(gameObject.tag); //Gets the string from the tag and turns it into an int
                 GameManager.instance.newFruit = GameManager.instance.newFruit + 1;
                 GameManager.instance.CombineFruit();
+                if (isExploding == true) //Stops the hiss sound from playing if the bomb is defused
+                {
+                    AudioPlayer.instance.HissSoundStop();
+                    AudioPlayer.instance.DefuseSound();
+                    isExploding = false;
+                }
                 Destroy(gameObject);
             }
             else if (collision.gameObject.tag == "10")
@@ -115,8 +122,12 @@ public class BaseFruit : MonoBehaviour
     /// </summary>
     private void Explode()
     {
-        heightCheck = false; //Prevents the bombs themselves from being able to trigger a game over
-        rb.AddForce(explodeDirection * explosionForce, ForceMode2D.Impulse);
+        if (isExploding == true)
+        {
+            heightCheck = false; //Prevents the bombs themselves from being able to trigger a game over
+            rb.AddForce(explodeDirection * explosionForce, ForceMode2D.Impulse);
+            AudioPlayer.instance.ExplosionSound();
+        }
     }
 
     /// <summary>
@@ -136,6 +147,8 @@ public class BaseFruit : MonoBehaviour
     IEnumerator ExplodeTimer()
     {
         yield return new WaitForSeconds(explosionTime);
+        isExploding = true;
+        AudioPlayer.instance.HissSoundStart();
         spriteRenderer.sprite = fruitInfo.bombSprite;
         StartCoroutine(StartExploding());
     }

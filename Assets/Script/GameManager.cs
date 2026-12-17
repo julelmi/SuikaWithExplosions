@@ -5,7 +5,7 @@ using System.Collections;
 
 /*
  * Name: Juliana Mills 
- * Date: 12/14/26
+ * Date: 12/16/26
  * Function: Handles the combination of fruits and adds score
  */
 
@@ -32,6 +32,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject pausePanel;
 
 
+
     public static GameManager instance {  get; private set; } //singleton instance
 
     private void Awake()
@@ -50,6 +51,9 @@ public class GameManager : MonoBehaviour
     {
         highScore = LoadHighScore();
         highScoreText.text = highScore.ToString();
+        AudioPlayer.instance.BGMStart();
+        Time.timeScale = 1;
+        SpawnerCloud.instance.isPaused = false;
     }
 
     /// <summary>
@@ -62,6 +66,7 @@ public class GameManager : MonoBehaviour
             newFruit = newFruit - 2;
             Instantiate(fruitObj[whichFruit + 1], combinePos, fruitObj[0].transform.rotation);
             AddScore();
+            AudioPlayer.instance.PopSound();
         }
     }
 
@@ -108,6 +113,8 @@ public class GameManager : MonoBehaviour
     {
         gameOverPanel.SetActive(true);
         SpawnerCloud.instance.isPaused = true;
+        AudioPlayer.instance.BGMStop();
+        AudioPlayer.instance.GameOverSound();
     }
 
     /// <summary>
@@ -117,6 +124,8 @@ public class GameManager : MonoBehaviour
     {
         pausePanel.SetActive(true);
         SpawnerCloud.instance.isPaused = true;
+        AudioPlayer.instance.BGMPause();
+        Time.timeScale = 0;
     }
 
     /// <summary>
@@ -126,6 +135,8 @@ public class GameManager : MonoBehaviour
     {
         pausePanel.SetActive(false);
         StartCoroutine(UnpauseDelay());
+        AudioPlayer.instance.BGMResume();
+        Time.timeScale = 1;
     }
 
     /// <summary>
